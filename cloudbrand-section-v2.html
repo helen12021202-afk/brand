@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二品牌雲端計畫 v2｜首頁區塊預覽</title>
+<style>
+  body{margin:0;background:#eef0f3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;}
+  .preview-note{max-width:1120px;margin:0 auto;padding:32px 24px 0;color:#64748b;font-size:13px;line-height:1.9;}
+  .preview-note code{background:#dbe0e6;padding:2px 6px;border-radius:4px;font-size:12px;}
+  .preview-note b{color:#0f172a;}
+</style>
+</head>
+<body>
+
+<div class="preview-note">
+  <b>預覽用外框</b>　上線時只需複製 <code>&lt;!-- ===== 第二品牌雲端計畫 開始 ====="</code> 到 <code>結束</code> 之間的內容（含 &lt;style&gt;），
+  貼到首頁「服務內容」之後。所有 class 以 <code>cb-</code> 開頭，不會撞現有樣式。配色改 <code>:root</code> 區的四個變數即可。<br>
+  <b>待確認：</b>文中「99 間合作廚房」取自活動專區的合作店家數，請確認這個數字能否用於此處，或改成實際可媒合的廚房數。
+</div>
+
+<!-- ===== 第二品牌雲端計畫 開始 ===== -->
+<style>
+.cb2{
+  /* ▼ 改這四個變數對齊官網品牌色 */
+  --cb-ink:#0f172a;
+  --cb-body:#4b5563;
+  --cb-accent:#e0662a;
+  --cb-line:#e4e8ee;
+
+  --cb-soft:#f7f9fb;
+  background:#fff;color:var(--cb-ink);padding:92px 24px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.cb2 *{box-sizing:border-box;}
+.cb2-wrap{max-width:1120px;margin:0 auto;}
+.cb2 svg{display:block;}
+
+/* ---------- 標題 ---------- */
+.cb2-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(224,102,42,.1);color:var(--cb-accent);
+  font-size:13px;font-weight:700;letter-spacing:.06em;
+  padding:6px 14px;border-radius:999px;margin-bottom:20px;
+}
+.cb2-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cb-accent);}
+.cb2-h2{font-size:clamp(30px,4.4vw,48px);line-height:1.28;font-weight:800;letter-spacing:-.025em;margin:0 0 18px;}
+.cb2-h2 em{font-style:normal;color:var(--cb-accent);}
+.cb2-lead{font-size:clamp(16px,1.6vw,18px);line-height:1.9;color:var(--cb-body);max-width:700px;margin:0 0 46px;}
+
+/* ---------- 三個數字 ---------- */
+.cb2-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px;}
+.cb2-stat{
+  border:1px solid var(--cb-line);border-radius:18px;padding:28px 26px;background:var(--cb-soft);
+  display:flex;flex-direction:column;gap:12px;
+}
+.cb2-stat-ico{width:34px;height:34px;color:var(--cb-accent);}
+.cb2-stat-num{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1;}
+.cb2-stat-num small{font-size:16px;font-weight:700;margin-left:2px;letter-spacing:0;}
+.cb2-stat-label{font-size:14px;line-height:1.75;color:var(--cb-body);}
+.cb2-guarantee{
+  display:flex;align-items:center;gap:14px;
+  background:var(--cb-ink);color:#fff;border-radius:16px;
+  padding:20px 26px;margin-bottom:78px;font-size:15.5px;line-height:1.7;
+}
+.cb2-guarantee svg{width:26px;height:26px;flex:none;color:var(--cb-accent);}
+.cb2-guarantee b{color:#fff;}
+.cb2-guarantee span{color:#cbd5e1;}
+
+/* ---------- 區段標題 ---------- */
+.cb2-h3{font-size:clamp(21px,2.3vw,28px);font-weight:800;letter-spacing:-.015em;margin:0 0 8px;}
+.cb2-h3sub{font-size:15px;line-height:1.85;color:var(--cb-body);margin:0 0 36px;max-width:660px;}
+
+/* ---------- 媒合流程圖 ---------- */
+.cb2-flow{
+  border:1px solid var(--cb-line);border-radius:24px;
+  background:var(--cb-soft);padding:44px 40px 40px;margin-bottom:80px;
+}
+.cb2-sources{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.cb2-src{
+  background:#fff;border:1px solid var(--cb-line);border-radius:18px;padding:26px 26px 24px;
+  position:relative;
+}
+.cb2-src--net{border-color:var(--cb-accent);box-shadow:0 0 0 3px rgba(224,102,42,.08);}
+.cb2-src-top{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+.cb2-src-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:rgba(15,23,42,.06);color:var(--cb-ink);}
+.cb2-src--net .cb2-src-ico{background:rgba(224,102,42,.12);color:var(--cb-accent);}
+.cb2-src-ico svg{width:20px;height:20px;}
+.cb2-src-kicker{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--cb-body);}
+.cb2-src-name{font-size:18px;font-weight:800;letter-spacing:-.01em;}
+.cb2-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.cb2-chip{
+  font-size:12.5px;font-weight:600;color:var(--cb-body);
+  background:var(--cb-soft);border:1px solid var(--cb-line);
+  padding:5px 11px;border-radius:8px;
+}
+.cb2-src--net .cb2-chip{background:rgba(224,102,42,.06);border-color:rgba(224,102,42,.2);color:#9a4113;}
+
+/* 匯流線 */
+.cb2-merge{height:62px;position:relative;}
+.cb2-merge svg{position:absolute;inset:0;width:100%;height:100%;color:var(--cb-line);}
+
+/* 匯流後的節點 */
+.cb2-node{
+  background:#fff;border:1px solid var(--cb-line);border-radius:18px;
+  padding:24px 28px;display:flex;align-items:flex-start;gap:18px;
+}
+.cb2-node--dark{background:var(--cb-ink);border-color:var(--cb-ink);color:#fff;}
+.cb2-node--dark .cb2-node-d{color:#cbd5e1;}
+.cb2-node-badge{
+  width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:rgba(224,102,42,.12);color:var(--cb-accent);
+}
+.cb2-node--dark .cb2-node-badge{background:var(--cb-accent);color:#fff;}
+.cb2-node-badge svg{width:21px;height:21px;}
+.cb2-node-t{font-size:17px;font-weight:800;margin-bottom:5px;letter-spacing:-.01em;}
+.cb2-node-d{font-size:14px;line-height:1.8;color:var(--cb-body);}
+.cb2-arrow{height:34px;display:grid;place-items:center;color:var(--cb-line);}
+.cb2-arrow svg{width:20px;height:34px;}
+
+/* ---------- 三個月時間軸 ---------- */
+.cb2-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:80px;}
+.cb2-tl{position:relative;padding-top:38px;}
+.cb2-tl::before{content:"";position:absolute;top:13px;left:0;right:0;height:2px;background:var(--cb-line);}
+.cb2-tl:last-child::before{right:50%;}
+.cb2-tl::after{
+  content:"";position:absolute;top:6px;left:0;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:4px solid var(--cb-accent);
+}
+.cb2-tl-week{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--cb-accent);margin-bottom:9px;}
+.cb2-tl-t{font-size:17px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em;}
+.cb2-tl-d{font-size:14px;line-height:1.85;color:var(--cb-body);}
+
+/* ---------- 廚房審核 ---------- */
+.cb2-audit{
+  border:1px solid var(--cb-line);border-radius:24px;overflow:hidden;margin-bottom:80px;
+  display:grid;grid-template-columns:340px 1fr;
+}
+.cb2-audit-side{background:var(--cb-ink);color:#fff;padding:44px 36px;display:flex;flex-direction:column;}
+.cb2-audit-side svg{width:40px;height:40px;color:var(--cb-accent);margin-bottom:20px;}
+.cb2-audit-side h3{font-size:24px;font-weight:800;letter-spacing:-.015em;margin:0 0 14px;line-height:1.4;}
+.cb2-audit-side p{font-size:14.5px;line-height:1.9;color:#cbd5e1;margin:0;}
+.cb2-audit-side .cb2-audit-tag{
+  margin-top:auto;padding-top:24px;font-size:13px;color:#94a3b8;line-height:1.8;
+}
+.cb2-audit-grid{padding:40px 38px;display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;background:#fff;}
+.cb2-a{display:flex;gap:13px;align-items:flex-start;}
+.cb2-a-ico{
+  width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:rgba(224,102,42,.1);color:var(--cb-accent);
+}
+.cb2-a-ico svg{width:17px;height:17px;}
+.cb2-a-t{font-size:15px;font-weight:700;margin-bottom:4px;}
+.cb2-a-d{font-size:13.5px;line-height:1.75;color:var(--cb-body);}
+
+/* ---------- 成本對比 ---------- */
+.cb2-compare{margin-bottom:78px;}
+.cb2-bars{display:flex;flex-direction:column;gap:18px;margin-top:32px;}
+.cb2-bar-row{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;}
+.cb2-bar-label{font-size:14.5px;font-weight:700;line-height:1.5;}
+.cb2-bar-label small{display:block;font-weight:500;font-size:12.5px;color:var(--cb-body);margin-top:3px;}
+.cb2-bar-track{position:relative;height:46px;background:var(--cb-soft);border-radius:10px;overflow:hidden;}
+.cb2-bar-fill{
+  height:100%;border-radius:10px;display:flex;align-items:center;padding:0 18px;
+  font-size:15px;font-weight:800;color:#fff;white-space:nowrap;
+}
+.cb2-bar-fill--big{width:100%;background:#94a3b8;}
+.cb2-bar-fill--mid{width:52%;background:#cbd5e1;color:var(--cb-ink);}
+.cb2-bar-fill--ours{width:9%;min-width:112px;background:var(--cb-accent);}
+.cb2-compare-note{font-size:13px;color:var(--cb-body);margin-top:18px;line-height:1.8;}
+
+/* ---------- 適合／不適合 ---------- */
+.cb2-fit{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:64px;}
+.cb2-fitbox{border:1px solid var(--cb-line);border-radius:20px;padding:32px 30px;}
+.cb2-fitbox h4{font-size:17px;font-weight:800;margin:0 0 18px;display:flex;align-items:center;gap:9px;}
+.cb2-fitbox h4 svg{width:20px;height:20px;}
+.cb2-fitbox--yes h4 svg{color:#16a34a;}
+.cb2-fitbox--no h4 svg{color:#94a3b8;}
+.cb2-fitbox ul{list-style:none;margin:0;padding:0;}
+.cb2-fitbox li{font-size:14.5px;line-height:1.75;color:var(--cb-body);padding-left:20px;margin-bottom:12px;position:relative;}
+.cb2-fitbox li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#cbd5e1;}
+.cb2-fitbox--yes li::before{background:#16a34a;}
+
+/* ---------- CTA ---------- */
+.cb2-cta{
+  background:var(--cb-soft);border:1px solid var(--cb-line);border-radius:24px;
+  padding:52px 40px;text-align:center;
+}
+.cb2-cta h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;margin:0 0 12px;}
+.cb2-cta p{font-size:15px;line-height:1.85;color:var(--cb-body);margin:0 auto 28px;max-width:520px;}
+.cb2-btn{
+  display:inline-block;background:var(--cb-accent);color:#fff;font-size:16.5px;font-weight:700;
+  text-decoration:none;padding:17px 42px;border-radius:12px;transition:transform .18s,opacity .18s;
+}
+.cb2-btn:hover{transform:translateY(-2px);opacity:.93;}
+.cb2-cta-sub{font-size:13px;color:var(--cb-body);margin-top:16px;}
+
+/* ---------- RWD ---------- */
+@media(max-width:960px){
+  .cb2{padding:66px 20px;}
+  .cb2-stats{grid-template-columns:1fr;}
+  .cb2-flow{padding:32px 22px 30px;}
+  .cb2-sources{grid-template-columns:1fr;gap:14px;}
+  .cb2-merge{height:44px;}
+  .cb2-timeline{grid-template-columns:1fr;gap:0;}
+  .cb2-tl{padding-top:0;padding-left:34px;padding-bottom:30px;}
+  .cb2-tl::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto;}
+  .cb2-tl:last-child::before{bottom:50%;right:auto;}
+  .cb2-tl::after{top:2px;left:0;}
+  .cb2-audit{grid-template-columns:1fr;}
+  .cb2-audit-side{padding:36px 28px;}
+  .cb2-audit-grid{padding:32px 26px;}
+  .cb2-fit{grid-template-columns:1fr;}
+  .cb2-bar-row{grid-template-columns:1fr;gap:8px;}
+}
+@media(max-width:560px){
+  .cb2-audit-grid{grid-template-columns:1fr;}
+  .cb2-guarantee{flex-direction:column;align-items:flex-start;gap:10px;font-size:14.5px;}
+  .cb2-btn{display:block;}
+  .cb2-cta{padding:38px 24px;}
+}
+</style>
+
+<section class="cb2" id="cloudbrand">
+  <div class="cb2-wrap">
+
+    <!-- 標題 -->
+    <span class="cb2-tag">新服務　第二品牌雲端計畫</span>
+    <h2 class="cb2-h2">不用開店，<br>也能多<em>兩個</em>營運據點</h2>
+    <p class="cb2-lead">
+      你已經有品牌、有菜單、有做熟的產品，缺的只是廚房。
+      我們從合作廚房網絡中，找出設備、產能與商圈都對得上的店家，替你的品牌落地。
+      不用租金、不用押金、不用裝潢，三個月內讓兩個新據點開始接單。
+    </p>
+
+    <!-- 三個數字 -->
+    <div class="cb2-stats">
+      <div class="cb2-stat">
+        <svg class="cb2-stat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>
+        </svg>
+        <div class="cb2-stat-num">NT$50,000</div>
+        <div class="cb2-stat-label">單一費用，包含廚房審核、媒合與上架建置，無隱藏費用</div>
+      </div>
+      <div class="cb2-stat">
+        <svg class="cb2-stat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+        </svg>
+        <div class="cb2-stat-num">3 <small>個月</small></div>
+        <div class="cb2-stat-label">從簽約到兩個據點上線，時程明確、可回推排程</div>
+      </div>
+      <div class="cb2-stat">
+        <svg class="cb2-stat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21V9l6-4 6 4v12"/><path d="M15 21V13h6v8"/><path d="M2 21h20"/>
+        </svg>
+        <div class="cb2-stat-num">2 <small>間廚房</small></div>
+        <div class="cb2-stat-label">保證媒合兩間通過審核的合作廚房，不是丟名單給你自己談</div>
+      </div>
+    </div>
+
+    <!-- 保證條款 -->
+    <div class="cb2-guarantee">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5 20 6v6c0 4.6-3.2 8.5-8 9.5-4.8-1-8-4.9-8-9.5V6z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/>
+      </svg>
+      <div><b>三個月內沒有媒合到兩間廚房，全額退費。</b>
+      <span>我們把風險放在自己這邊，因為我們對手上的廚房網絡有把握。</span></div>
+    </div>
+
+    <!-- ============ 媒合流程圖 ============ -->
+    <h3 class="cb2-h3">這個模式怎麼運作</h3>
+    <p class="cb2-h3sub">一邊是你已經驗證過的品牌，一邊是我們合作廚房沒被用滿的產能。我們負責把兩邊接起來，並且確保接得對。</p>
+
+    <div class="cb2-flow">
+
+      <div class="cb2-sources">
+        <!-- 品牌端 -->
+        <div class="cb2-src">
+          <div class="cb2-src-top">
+            <div class="cb2-src-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.7 3.5 7v10L12 21.3 20.5 17V7z"/><path d="M12 12 3.5 7"/><path d="m12 12 8.5-5"/><path d="M12 12v9.3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cb2-src-kicker">你提供</div>
+              <div class="cb2-src-name">已驗證的品牌</div>
+            </div>
+          </div>
+          <div class="cb2-chips">
+            <span class="cb2-chip">品牌與識別</span>
+            <span class="cb2-chip">菜單與配方</span>
+            <span class="cb2-chip">出餐 SOP</span>
+            <span class="cb2-chip">物料供應</span>
+            <span class="cb2-chip">品質標準</span>
+          </div>
+        </div>
+
+        <!-- 廚房端 -->
+        <div class="cb2-src cb2-src--net">
+          <div class="cb2-src-top">
+            <div class="cb2-src-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="2.2"/><circle cx="19.5" cy="6" r="2.2"/>
+                <circle cx="4.5" cy="18" r="2.2"/><circle cx="19.5" cy="18" r="2.2"/>
+                <path d="M6.3 7.3 10 10.4M17.7 7.3 14 10.4M6.3 16.7 10 13.6M17.7 16.7 14 13.6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cb2-src-kicker">我們提供</div>
+              <!-- ▼ 請確認可媒合的實際廚房數量後調整 -->
+              <div class="cb2-src-name">合作廚房網絡</div>
+            </div>
+          </div>
+          <div class="cb2-chips">
+            <span class="cb2-chip">既有廚房設備</span>
+            <span class="cb2-chip">離峰空檔產能</span>
+            <span class="cb2-chip">現場出餐人力</span>
+            <span class="cb2-chip">平台帳號體質</span>
+            <span class="cb2-chip">在地商圈位置</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 匯流線 -->
+      <div class="cb2-merge">
+        <svg viewBox="0 0 800 62" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M200 0 V20 Q200 32 214 32 H386 Q400 32 400 44 V62" stroke-linecap="round"/>
+          <path d="M600 0 V20 Q600 32 586 32 H414 Q400 32 400 44 V62" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 節點：審核 -->
+      <div class="cb2-node">
+        <div class="cb2-node-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5"/><path d="m21 21-5.7-5.7"/><path d="m8 10.6 1.9 1.9 3.4-3.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cb2-node-t">第一關｜詳細廚房審核</div>
+          <div class="cb2-node-d">不是有廚房就能接。我們逐項檢查設備、產能、動線、食安與平台體質，不合格的廚房不會出現在你的媒合名單裡。</div>
+        </div>
+      </div>
+
+      <div class="cb2-arrow">
+        <svg viewBox="0 0 20 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 0v27"/><path d="m3.5 21.5 6.5 7 6.5-7"/>
+        </svg>
+      </div>
+
+      <!-- 節點：媒合 -->
+      <div class="cb2-node">
+        <div class="cb2-node-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 3.5h-5v5"/><path d="M3.5 3.5 10 10"/><path d="M15.5 20.5h5v-5"/><path d="M20.5 20.5 14 14"/>
+            <path d="M15.5 3.5h5v5"/><path d="M20.5 3.5 3.5 20.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cb2-node-t">第二關｜依商圈與品類精準媒合</div>
+          <div class="cb2-node-d">比對你的品類與廚房既有品項是否衝突、商圈是否重疊、設備是否做得出你的菜單，再決定配對哪兩間。</div>
+        </div>
+      </div>
+
+      <div class="cb2-arrow">
+        <svg viewBox="0 0 20 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 0v27"/><path d="m3.5 21.5 6.5 7 6.5-7"/>
+        </svg>
+      </div>
+
+      <!-- 節點：上線 -->
+      <div class="cb2-node cb2-node--dark">
+        <div class="cb2-node-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 15.5s1.5-6 5.5-9.5c3-2.6 6.5-3.2 9-3 .2 2.5-.4 6-3 9-3.5 4-9.5 5.5-9.5 5.5z"/>
+            <path d="M9 13.5 6 10.5l-3 1 2.5 2.5M10.5 15l3 3-1 3-2.5-2.5"/>
+            <circle cx="14.5" cy="9.5" r="1.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cb2-node-t">結果｜三個月內，兩個新據點開始接單</div>
+          <div class="cb2-node-d">完成平台上架、菜單建置、照片與首波活動設定，兩個據點同步營運，並納入月報一起追蹤。</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ 三個月時間軸 ============ -->
+    <h3 class="cb2-h3">三個月，我們怎麼排</h3>
+    <p class="cb2-h3sub">每個階段都有明確產出，你隨時知道進度走到哪裡。</p>
+
+    <div class="cb2-timeline">
+      <div class="cb2-tl">
+        <div class="cb2-tl-week">第 1–3 週</div>
+        <div class="cb2-tl-t">品牌盤點與需求定義</div>
+        <div class="cb2-tl-d">釐清你的菜單需要什麼設備、出餐流程多複雜、要落在哪些商圈，訂出廚房的篩選條件。</div>
+      </div>
+      <div class="cb2-tl">
+        <div class="cb2-tl-week">第 4–8 週</div>
+        <div class="cb2-tl-t">廚房審核與媒合</div>
+        <div class="cb2-tl-d">從合作網絡中篩出候選廚房，逐間完成審核與實地確認，安排雙方對接，敲定兩間合作對象。</div>
+      </div>
+      <div class="cb2-tl">
+        <div class="cb2-tl-week">第 9–12 週</div>
+        <div class="cb2-tl-t">上架建置與開賣</div>
+        <div class="cb2-tl-d">完成平台開通、菜單建置、商品照與首波活動設定，兩個據點正式開始接單。</div>
+      </div>
+    </div>
+
+    <!-- ============ 廚房審核 ============ -->
+    <div class="cb2-audit">
+      <div class="cb2-audit-side">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 21V8.5C4 5.5 6.2 3 9 3s5 2.5 5 5.5V21"/><path d="M19.5 3v18"/><path d="M17 3v6h5V3"/><path d="M2 21h20"/>
+        </svg>
+        <h3>廚房審核，<br>是這個計畫最花時間的一關</h3>
+        <p>媒合不難，難的是媒合到對的廚房。一間做不出你品質的廚房，上線越快，品牌傷得越重。所以我們寧可審久一點。</p>
+        <div class="cb2-audit-tag">審核不通過的廚房，不會進入你的媒合名單。</div>
+      </div>
+      <div class="cb2-audit-grid">
+        <div class="cb2-a">
+          <div class="cb2-a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l4-3 4 3v11"/><path d="M11 20V12h6v8"/><path d="M14.5 12V8.5h6V20"/><path d="M2 20h20"/></svg></div>
+          <div>
+            <div class="cb2-a-t">設備與器具</div>
+            <div class="cb2-a-d">爐具、油炸、冷藏冷凍與器具是否做得出你的菜單</div>
+          </div>
+        </div>
+        <div class="cb2-a">
+          <div class="cb2-a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 8 11l4 4.2L15.5 10l5.5 7.5"/><path d="M3 21h18"/><circle cx="7" cy="5.5" r="2"/></svg></div>
+          <div>
+            <div class="cb2-a-t">離峰產能</div>
+            <div class="cb2-a-d">哪些時段真的空得出來，能承接多少單量不影響本業</div>
+          </div>
+        </div>
+        <div class="cb2-a">
+          <div class="cb2-a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h17v17h-17z"/><path d="M3.5 9.5h17M9.5 9.5v11"/></svg></div>
+          <div>
+            <div class="cb2-a-t">動線與坪效</div>
+            <div class="cb2-a-d">兩個品牌同時出餐時，內場動線會不會打結</div>
+          </div>
+        </div>
+        <div class="cb2-a">
+          <div class="cb2-a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 4.6-3.2 8.5-8 9.5-4.8-1-8-4.9-8-9.5V6z"/><path d="M12 8.5v4"/><path d="M12 15.8h.01"/></svg></div>
+          <div>
+            <div class="cb2-a-t">食安與證照</div>
+            <div class="cb2-a-d">營業登記、衛生條件與稽核紀錄是否具備</div>
+          </div>
+        </div>
+        <div class="cb2-a">
+          <div class="cb2-a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
+          <div>
+            <div class="cb2-a-t">平台體質</div>
+            <div class="cb2-a-d">現有評分、取消率與出餐穩定度是否達標</div>
+          </div>
+        </div>
+        <div class="cb2-a">
+          <div class="cb2-a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-10.5A7 7 0 0 0 5 10.5C5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.5"/></svg></div>
+          <div>
+            <div class="cb2-a-t">商圈與品類衝突</div>
+            <div class="cb2-a-d">是否與廚房既有品項打架、是否與你其他據點重疊</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 成本對比 ============ -->
+    <div class="cb2-compare">
+      <h3 class="cb2-h3">同樣是多兩個據點，成本差多少</h3>
+      <p class="cb2-h3sub">擴點最大的成本從來不是設備，是租金、押金、裝潢，以及回收期。</p>
+
+      <div class="cb2-bars">
+        <div class="cb2-bar-row">
+          <div class="cb2-bar-label">自己開兩間店<small>租金・押金・裝潢・設備</small></div>
+          <div class="cb2-bar-track"><div class="cb2-bar-fill cb2-bar-fill--big">數百萬起，回收期以年計</div></div>
+        </div>
+        <div class="cb2-bar-row">
+          <div class="cb2-bar-label">租共享廚房兩個檔口<small>月租・保證金・自行找人</small></div>
+          <div class="cb2-bar-track"><div class="cb2-bar-fill cb2-bar-fill--mid">數十萬起，仍需自聘人力</div></div>
+        </div>
+        <div class="cb2-bar-row">
+          <div class="cb2-bar-label">第二品牌雲端計畫<small>審核・媒合・上架建置</small></div>
+          <div class="cb2-bar-track"><div class="cb2-bar-fill cb2-bar-fill--ours">NT$50,000</div></div>
+        </div>
+      </div>
+
+      <!-- ▼ 上方兩列為市場概略區間，請依實際訪查數據調整用字 -->
+      <p class="cb2-compare-note">上方為市場常見成本區間之概略對照，實際金額依地點、坪數與品類而異。第二品牌雲端計畫不含品牌方自身的物料與人員訓練成本。</p>
+    </div>
+
+    <!-- ============ 適合／不適合 ============ -->
+    <div class="cb2-fit">
+      <div class="cb2-fitbox cb2-fitbox--yes">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12.2 2.9 2.9 5.5-6"/></svg>
+          這個計畫適合你，如果
+        </h4>
+        <ul>
+          <li>品牌與菜單已經跑順，只是缺廚房與人力去複製</li>
+          <li>想測試新商圈，但不想為了測試先簽三年租約</li>
+          <li>外送訂單已有基礎，想再擴大平台上的覆蓋範圍</li>
+          <li>物料與 SOP 能標準化，換一個廚房也做得出同樣品質</li>
+        </ul>
+      </div>
+      <div class="cb2-fitbox cb2-fitbox--no">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.2 12h7.6"/></svg>
+          現在還不適合，如果
+        </h4>
+        <ul>
+          <li>菜單還在調整，配方與出餐流程尚未固定</li>
+          <li>品項高度依賴特殊設備或師傅手藝，難以複製</li>
+          <li>本店外送成績尚未驗證，還不確定產品在平台上賣不賣</li>
+          <li>沒有穩定的物料供應能同時供應多個據點</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ CTA ============ -->
+    <div class="cb2-cta">
+      <h3>先聊聊你的品牌適不適合複製</h3>
+      <p>留下品牌資訊，我們會先評估你的菜單與 SOP 的可複製性，以及目前廚房網絡中有哪些商圈對得上。評估不收費。</p>
+      <!-- ▼ 請將 href 指向免費健檢表單錨點或 LINE 連結 -->
+      <a class="cb2-btn" href="#free-check">預約第二品牌媒合評估</a>
+      <div class="cb2-cta-sub">三個月內未媒合到兩間廚房，全額退費。</div>
+    </div>
+
+  </div>
+</section>
+<!-- ===== 第二品牌雲端計畫 結束 ===== -->
+
+</body>
+</html>
