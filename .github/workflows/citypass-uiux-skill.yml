@@ -1,0 +1,92 @@
+name: CityPass UI UX Pro Max install and verify
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/citypass-uiux-skill.yml'
+permissions:
+  contents: write
+concurrency:
+  group: citypass-uiux-skill
+  cancel-in-progress: false
+jobs:
+  install-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Copy pinned official full skill
+        env:
+          UPSTREAM_SHA: 9ea32acb021f2a8cc1389cc941f9219c75d16e8e
+        run: |
+          set -euo pipefail
+          upstream="$RUNNER_TEMP/uiux-upstream"
+          git init "$upstream"
+          git -C "$upstream" remote add origin https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+          git -C "$upstream" fetch --depth=1 origin "$UPSTREAM_SHA"
+          git -C "$upstream" checkout --detach FETCH_HEAD
+          test "$(git -C "$upstream" rev-parse HEAD)" = "$UPSTREAM_SHA"
+          dest=".agents/skills/ui-ux-pro-max"
+          mkdir -p "$dest"
+          cp -a "$upstream/.claude/skills/ui-ux-pro-max/." "$dest/"
+          cp "$upstream/LICENSE" "$dest/LICENSE"
+          diff -qr --exclude=LICENSE "$upstream/.claude/skills/ui-ux-pro-max" "$dest"
+          printf '%s\n' "$UPSTREAM_SHA" > "$dest/UPSTREAM_COMMIT"
+      - name: Validate all data, scripts and CityPass smoke tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          skill=".agents/skills/ui-ux-pro-max"
+          mkdir -p citypass/docs
+          report="citypass/docs/uiux-skill-verification.txt"
+          {
+            echo "Official UI UX Pro Max — CityPass installation verification"
+            echo "Upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+            echo "Revision: $(cat "$skill/UPSTREAM_COMMIT")"
+            python3 --version
+            echo "CSV databases: $(find "$skill/data" -name '*.csv' | wc -l)"
+            echo "Core Python scripts: $(find "$skill/scripts" -maxdepth 1 -name '*.py' | wc -l)"
+            python3 "$skill/scripts/validate_data.py"
+            python3 - "$skill" <<'PY'
+          import ast, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          for script in root.joinpath("scripts").rglob("*.py"):
+              ast.parse(script.read_text(encoding="utf-8-sig"), filename=str(script))
+          print("PASS: all shipped Python scripts parsed")
+          PY
+            python3 "$skill/scripts/search.py" "mobile travel exploration map game" --design-system -p CityPass --lang zh-Hant -f markdown > "$RUNNER_TEMP/citypass-design.md"
+            test -s "$RUNNER_TEMP/citypass-design.md"
+            echo "PASS: CityPass design system generation (zh-Hant)"
+            python3 "$skill/scripts/search.py" "mobile travel exploration map game" --design-system -p CityPass --tokens css > "$RUNNER_TEMP/citypass-tokens.css"
+            grep -q ':root' "$RUNNER_TEMP/citypass-tokens.css"
+            echo "PASS: CSS design-token export"
+            python3 "$skill/scripts/search.py" "responsive map touch targets" --domain ux --json > "$RUNNER_TEMP/citypass-ux.json"
+            python3 "$skill/scripts/search.py" "responsive layout" --stack html-tailwind --json > "$RUNNER_TEMP/citypass-stack.json"
+            python3 "$skill/scripts/search.py" "travel map" --domain product --json > "$RUNNER_TEMP/citypass-product.json"
+            python3 - "$RUNNER_TEMP" <<'PY'
+          import json, pathlib, sys
+          for name in ("ux", "stack", "product"):
+              data = json.loads((pathlib.Path(sys.argv[1]) / ("citypass-" + name + ".json")).read_text())
+              assert data and not (isinstance(data, dict) and data.get("error")), (name, data)
+              if isinstance(data, dict) and "results" in data:
+                  assert data["results"], name
+              print("PASS: " + name + " search")
+          PY
+            echo "VERIFIED: data validation and representative runtime smoke tests passed."
+          } | tee "$report"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit verified design-time skill
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .agents/skills/ui-ux-pro-max citypass/docs/uiux-skill-verification.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Install and verify pinned UI UX Pro Max for CityPass"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:main
