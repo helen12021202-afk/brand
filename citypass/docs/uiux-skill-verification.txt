@@ -1,0 +1,14 @@
+Official UI UX Pro Max — CityPass installation verification
+Upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+Revision: 9ea32acb021f2a8cc1389cc941f9219c75d16e8e
+Python 3.14.4
+CSV databases: 36
+Core Python scripts: 6
+OK: validated 12 domain files, 23 stack files, and ui-reasoning.csv
+PASS: all shipped Python scripts parsed
+PASS: CityPass design system generation (zh-Hant)
+PASS: CSS design-token export
+PASS: ux search
+PASS: stack search
+PASS: product search
+VERIFIED: data validation and representative runtime smoke tests passed.
