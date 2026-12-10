@@ -1,5 +1,9 @@
 # CityPass Autonomous Workforce 3.0
 
+## Merchant-first decision rule
+
+Read `citypass/docs/merchant-first.md` before product, marketing and merchant-facing design work. Outcomes precede roles: create a post, plan a week, understand results. The new `merchant/` UI demonstrates a prompt-free flow with original-photo layout, platform-specific template copy and a weekly plan. Advanced planning remains in `business/`. It is not a live AI image or publishing service.
+
 ## Intended operation
 An input is an intake event, not a requirement for the user to write a prompt. Classify the source, establish available evidence, select the needed specialists, use a shared brand context, produce a reviewable plan and execute only within granted authority. If a goal is uncertain, do common low-risk analysis first. Only ask when remaining ambiguity materially changes the result or authorization.
 
