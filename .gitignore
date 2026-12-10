@@ -1,0 +1,9 @@
+# Private trial secrets, provider results and usage state must never be published.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/.citypass-private/
+node_modules/
+.DS_Store
