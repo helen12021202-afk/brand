@@ -1,5 +1,9 @@
 # CityPass project agent instructions
 
+## Merchant First — 店家優先（產品決策預設入口）
+
+Before CityPass product planning, merchant UX, marketing or feature development, read `citypass/docs/merchant-first.md`. Treat the original 2027 Next AI service plan and confirmed merchant requirements as the product basis; the GitHub demo is not the official site. Start with the merchant's pain, motivation, outcome, simplest flow and evidence of value. Prioritize three plain-language jobs: make a post, plan this week's marketing, understand results. Reuse confirmed brand context, no prompt or agent selection required; use 2–3 distinct creative directions when relevant, adapt IG/Threads/FB, preserve original assets, and never invent business facts or metrics. Hide technical details from ordinary merchants; require authorization for publication. State actual capability gaps and validate usability with real merchants, not fabricated evidence. Keep advanced tooling for operators. Apply existing UI/UX and visual Skills after determining the merchant outcome.
+
 These rules apply to CityPass-related work in this repository, including inputs sent to a coding agent without an explicit task. Other projects in this repository are not covered.
 
 ## Visual production — Creative Studio 1.0
