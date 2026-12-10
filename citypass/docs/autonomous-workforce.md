@@ -1,5 +1,9 @@
 # CityPass Autonomous Workforce 3.0
 
+## Workforce 4.0 — Business Think Tank
+
+For CityPass strategic, business, product, growth, engineering, audit and learning work, read `.agents/skills/business-thinktank/SKILL.md` and `citypass/docs/thinktank-4.md` first, alongside Merchant First and the relevant existing Skills. Automatically choose the relevant working mode; use only the necessary specialist lenses. For significant decisions compare evidence, assumptions, alternatives, unit economics, customer outcomes and implementation/acceptance criteria. Include a substantive counterargument and a falsifiable test; do not fabricate evidence, market scores, interviews, independent model meetings or executed work. If actual execution is authorized, use verified tools, provide artifacts and test evidence, and report limitations. Unknown quality gates block acceptance; cap corrective attempts at two. Record only confirmed, scoped lessons in an authorized knowledge store. The browser workbench uses deterministic calculations and review prompts, not live agents or external execution. Keep merchant-facing UI simple and do not overwrite the official CityPass site.
+
 ## Merchant-first decision rule
 
 Read `citypass/docs/merchant-first.md` before product, marketing and merchant-facing design work. Outcomes precede roles: create a post, plan a week, understand results. The new `merchant/` UI demonstrates a prompt-free flow with original-photo layout, platform-specific template copy and a weekly plan. Advanced planning remains in `business/`. It is not a live AI image or publishing service.
