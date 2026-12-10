@@ -52,7 +52,7 @@ test('server validates consent / subject / reference before reserving calls',asy
 });
 test('request contract: exact requested models, strict three platforms, limited image count, bounded planning',()=>{
  const b=brief({subject:'品項',store:'a'.repeat(100),palette:['#112233','not-a-color'],format:'story'});assert.equal(b.store.length,60);assert.deepEqual(b.palette,['#112233']);
- const c=copyRequest(b);assert.equal(c.model,'gpt-5-mini');assert.equal(c.store,false);assert.equal(c.text.format.strict,true);assert.deepEqual(c.text.format.schema.required,['ig','threads','fb']);
+ const c=copyRequest(b);assert.equal(c.model,'gpt-5-mini');assert.equal(c.store,false);assert.equal(JSON.parse(c.input).palette,undefined);assert.equal(JSON.parse(c.input).style,undefined);assert.equal(c.text.format.strict,true);assert.deepEqual(c.text.format.schema.required,['ig','threads','fb']);
  const image=imageRequest(b,true);assert.equal(image.model,'gpt-image-2.6-flare');assert.equal(image.n,1);assert.match(image.prompt,/EDIT THE SUPPLIED ORIGINAL/);assert.equal(image.output_format,'png');
  assert.match(imageRequest(b,false).prompt,/CONCEPT ONLY/);
  const form=imagePayload(b,'data:image/jpeg;base64,/9j/AA==','gpt-image-2.6-flare');assert.ok(form instanceof FormData);assert.equal(form.get('image[]').type,'image/jpeg');assert.equal(form.get('n'),'1');assert.equal(form.has('images'),false);
@@ -62,6 +62,7 @@ test('request contract: exact requested models, strict three platforms, limited 
 test('structured output checks reject incomplete, oversized or invented price/discount; not live generation',()=>{
  const response=p=>({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(p)}]}]});
  assert.deepEqual(parseCopy(response({ig:'介紹',threads:'聊聊',fb:'歡迎詢問'})),{ig:'介紹',threads:'聊聊',fb:'歡迎詢問'});
+ assert.throws(()=>parseCopy(response({ig:'畫面重點：肉圓',threads:'供店家審核草案',fb:'配色參考：黑色'})),/內部/);
  assert.throws(()=>parseCopy({...response({}),status:'incomplete'}),/完整/);
  assert.throws(()=>parseCopy(response({ig:'介紹',threads:'字'.repeat(501),fb:'介紹'})),/格式/);
  assert.throws(()=>parseCopy(response({ig:'只要 100 元',threads:'買一送一',fb:'介紹'})),/未確認/);
@@ -70,4 +71,17 @@ test('structured output checks reject incomplete, oversized or invented price/di
 });
 test('provider error mapping distinguishes invalid key, model permission, quota, rate limit and request errors',()=>{
  assert.equal(apiError(401).code,'invalid_key');assert.equal(apiError(403).code,'model_access');assert.equal(apiError(429,'insufficient_quota').code,'insufficient_quota');assert.equal(apiError(429).code,'rate_limited');assert.equal(apiError(400).code,'provider_error');
+});
+test('one-time private setup stays in backend environment, requires CSRF/consent and never reflects or persists key',async t=>{
+ const env={},x=await fixture(t,{env});
+ const page=await fetch(x.origin+'/private/setup');assert.equal(page.status,200);const html=await page.text();assert.match(html,/type="password"/);
+ assert.equal((await x.post('private-key',{key:'invalid',consent:true})).status,400);
+ const secret='sk-'+ 'contract-test-'.repeat(3);
+ assert.equal((await x.post('private-key',{key:secret,consent:false})).status,400);
+ assert.equal((await x.post('private-key',{key:secret,consent:true},{Origin:'https://evil.example'})).status,403);
+ const set=await x.post('private-key',{key:secret,consent:true});assert.equal(set.status,200);assert.equal((await set.text()).includes(secret),false);assert.equal(env.OPENAI_API_KEY,secret);
+ const h=await fetch(x.origin+'/api/health',{headers:{Cookie:x.cookie}}),health=await h.text();assert.equal(health.includes(secret),false);assert.equal(JSON.parse(health).configured,true);
+ assert.equal((await x.post('private-key',{key:secret,consent:true})).status,409);
+ assert.equal((await(await fetch(x.origin+'/private/setup')).text()).includes(secret),false);
+ assert.equal(JSON.parse(health).calls.length,0);
 });

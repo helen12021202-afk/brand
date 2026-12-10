@@ -12,8 +12,8 @@ function resetAIArt(){aiEpoch++;if(aiBitmap)aiBitmap.close();aiBitmap=null;aiCon
 function resetAI(){resetAIArt();aiPreviousCopy=null;aiControls();put('aiCopyStatus','');$('confirmPost').checked=false}
 async function aiHealth(){
   if(!aiLocal){put('aiConnection','私人 AI 未連線；可使用原圖排版，真實生成請啟動私人服務。');aiControls();return}
-  try{const r=await fetch('/api/health',{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error();aiConfigured=d.configured===true;aiCSRF=d.csrf||'';aiRemaining=d.remaining||{copy:0,image:0,plan:0};aiEvidence=d.calls||[];
-    put('aiConnection',aiConfigured?'私人 AI 已設定｜剩餘三平台文案 '+aiRemaining.copy+' 次・圖片 '+aiRemaining.image+' 次・計畫 '+aiRemaining.plan+' 次':'尚未設定 API Key，真實 AI 生成尚未驗證。請使用私人啟動程式。');
+  try{const r=await fetch('/api/health',{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error();aiConfigured=d.configured===true;$('aiSetupKey').hidden=aiConfigured;aiCSRF=d.csrf||'';aiRemaining=d.remaining||{copy:0,image:0,plan:0};aiEvidence=d.calls||[];
+    put('aiConnection',aiConfigured?'私人 AI 已設定｜剩餘三平台文案 '+aiRemaining.copy+' 次・圖片 '+aiRemaining.image+' 次・計畫 '+aiRemaining.plan+' 次':'尚未設定 API Key，真實 AI 生成尚未驗證。請點「設定私人連線」。');
   }catch{aiConfigured=false;put('aiConnection','私人服務無法連線，請檢查是否已啟動。')}aiControls();
 }
 function aiBrief(){const s=styles[choice];return {store:demo?'示範品牌':profile.store,industry:profile.industry,tone:profile.tone,goal:profile.goal,audience:profile.audience||'',theme:$('theme').value,subject:$('subject').value.trim()||$('theme').value,facts:[profile.facts,$('facts').value,$('artPrice').value.trim()?'已確認價格：'+$('artPrice').value.trim():''].filter(Boolean).join('\n'),style:s?.name||'',light:s?.light||'',palette:s?.palette||[],format:$('artFormat').value};}
