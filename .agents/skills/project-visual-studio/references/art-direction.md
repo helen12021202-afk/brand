@@ -1,0 +1,10 @@
+# Art direction playbook
+
+Use the 30 original design recipes in `citypass/business/creative-studio.js`. They span food, café/bakery, product, local culture and event graphics. Recipe families: retro, editorial, heritage, graphic, photo and soft. Layout examples: asymmetric split, framed editorial, stacked composition. These are options, not an excuse for templated output. For each direction define the *actual* subject and reference roles, focal point, crop limits, background, lighting, camera angle, color, material, type placement and audience. For real photos, match lighting and perspective to source; use independent typesetting for exact Traditional Chinese and prices. Do not assume that all food should be photographed on a beige/wood table. Never invent a shop photo or imply participation, actual offers or verified locations. Distinguish moodboards, briefs, draft compositing and finished images.
+
+Examples: local culture can use documentary editorial, heritage print or contemporary urban; food can use diner contrast, editorial tabletop or restrained dark commercial photography; bakery can use natural-window editorial, packaging graphics or airy geometric still life. Adapt to real brand materials. Compare candidates against recent approved outputs to reduce repetition; only explicit preferences should override brand context.
+
+## External sources reviewed (reference only)
+- OpenAI ImageGen: https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md ; license https://github.com/openai/skills/blob/main/skills/.system/imagegen/LICENSE.txt (Apache 2.0).
+- Anthropic Canvas Design: https://github.com/anthropics/skills/blob/main/skills/canvas-design/SKILL.md ; license https://github.com/anthropics/skills/blob/main/skills/canvas-design/LICENSE.txt (Apache 2.0).
+The referenced instructions support distinguishing generation from edits and establishing art direction before composition. No vendor code, fonts, dependencies or assets have been imported. Use platform-native tools when available. Other third-party candidates remain unreviewed and are not installed.
