@@ -2,6 +2,10 @@
 
 These rules apply to CityPass-related work in this repository, including inputs sent to a coding agent without an explicit task. Other projects in this repository are not covered.
 
+## Visual production — Creative Studio 1.0
+
+For any CityPass visual asset, uploaded image, commercial photograph, poster, brand graphics, image-generation/editing, or visual quality task, automatically read `.agents/skills/project-visual-studio/SKILL.md` and its reference files before doing visual work. No additional prompt is required for safe analysis and planning. Use actual image evidence, preserve the original subject, propose distinct directions when appropriate, and use an available verified image tool for real generation or edits. Never claim that a local layout, style recipe or prompt is an AI-generated image. Apply the visual quality gate before delivery. For website UI, retain the Project UI/UX rules and fallback; both entry points apply when a task spans UI and imagery.
+
 ## Default workflow — Workforce 3.0
 
 When the user supplies a URL, document, image, data, code, archive, or a short idea without a full prompt, treat it as a new intake. Inspect the available source first; use the project context to infer the most likely useful outcome. Do not wait for a redundant command. Make the safest useful progress, state assumptions, and disclose unreadable sources. For precise requirements, use the actual source, not its filename or a guess.
