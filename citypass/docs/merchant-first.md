@@ -32,3 +32,7 @@ P0：品牌設定、簡易照片入口、真實圖文製作、三平台適配、
 
 ## 展示原型的界線
 merchant/index.html 是店家體驗入口。本機以模板產生文案、原圖排版及每週草案，非即時 AI 生圖、真實排程或社群分析。它不修改正式網站或上傳素材；正式服務仍需有授權的 AI 與社群後端。進階 business/ 保留原派工及 Creative Studio。
+
+## Merchant Marketing Workspace 2.0
+
+The merchant demo now links dated weekly topics to the photo-to-post flow, uses the existing Creative Studio direction selection, composes editable title and store name onto source photographs in 1080×1350 or 1080×1080 drafts, prepares separate platform template captions, and provides local draft storage, manual publication tracking, download, clipboard and device sharing where supported. It uses local deterministic functions, not AI inference or live social APIs. Draft metadata and captions remain session-local; exported images are transient until downloaded. Switching store name clears old store materials after confirmation. Weekly planning is a draft, not a scheduled post. The report is local work progress, not social reach or sales. Production requires authenticated store isolation, verified image and text models, social account OAuth, server-side publishing, durable storage and human approval. Test with actual novice merchants before claiming commercial usability. 
