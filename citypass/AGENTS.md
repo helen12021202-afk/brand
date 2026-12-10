@@ -1,9 +1,15 @@
 # CityPass — UI/UX engineering instructions
 
+## Project UI/UX entry point
+
+For UI/UX design, website redesign, implementation and interface review, first read `skills/project-ui-ux/SKILL.md` relative to the repository root (from `citypass/`, `../skills/project-ui-ux/SKILL.md`), then read the referenced skills relevant to the task. Run their commands from the repository root. If this new entry is not installed or its validation fails, report that limitation and use the existing project-local guidance below as a fallback; do not claim it was installed. Use Impeccable lifecycle hooks only after inspecting their configuration and obtaining Codex's normal hook trust approval.
+
+## Existing guidance (legacy Skill path is the fallback)
+
 For every CityPass UI/UX design, implementation, review or redesign, prioritize the project-local UI UX Pro Max Skill at `../.agents/skills/ui-ux-pro-max/SKILL.md` (from the CityPass directory). Read its instructions and references before making changes. If the skill is unavailable or validation fails, disclose that limitation rather than claiming to have used it.
 
-- New screens or system-wide redesign: run `python3 ../.agents/skills/ui-ux-pro-max/scripts/search.py "mobile travel exploration map game" --design-system -p "CityPass" --lang zh-Hant -f markdown` from this directory; inspect relevance before applying or persisting a design system.
+- New screens or system-wide redesign: when the new entry is installed, run `python3 -B skills/ui-ux-pro-max/scripts/search.py "mobile travel exploration map game" --design-system -p "CityPass" --lang zh-Hant -f markdown` from the repository root; otherwise run `python3 ../.agents/skills/ui-ux-pro-max/scripts/search.py "mobile travel exploration map game" --design-system -p "CityPass" --lang zh-Hant -f markdown` from this directory; inspect relevance before applying or persisting a design system.
 - Targeted improvements: use explicit domain searches and applicable HTML/web stack guidance. This project uses vanilla HTML, CSS and JavaScript; do not introduce Tailwind or a framework without approval.
 - Preserve the map-first experience, Apple-inspired refinement, game exploration, Traditional Chinese, and user-provided real photographs. Never invent market/shop photography or imply demo stores, locations, rewards or check-ins are verified. Keep stories in this site, not the original engineer demo.
 - Before delivery verify accessibility (contrast, keyboard/focus, accessible labels), touch targets, safe areas, mobile and desktop responsiveness, navigation, reduced motion, map gestures, quest state, and asset paths. Report what was actually tested, including any browser-test limitations.
-- Validate the local skill using `python3 ../.agents/skills/ui-ux-pro-max/scripts/validate_data.py`. The skill is a design-time dependency, not a browser runtime dependency.
+- Validate the installed root skill using `python3 -B skills/ui-ux-pro-max/scripts/validate_data.py` from the repository root; for the legacy fallback use `python3 ../.agents/skills/ui-ux-pro-max/scripts/validate_data.py` from this directory. The skill is a design-time dependency, not a browser runtime dependency.
